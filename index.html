@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Wayne Enterprises Secure File</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', monospace;
+    background: #02040a;
+    color: #4aa3ff;
+    overflow-x: hidden;
+}
+
+/* LOGIN SCREEN */
+#login {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    text-align: center;
+    background: rgba(10,20,40,0.9);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px #4aa3ff;
+}
+
+input {
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: none;
+    text-align: center;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    background: #4aa3ff;
+    color: black;
+    cursor: pointer;
+    border-radius: 20px;
+}
+
+button:hover {
+    background: #1e90ff;
+}
+
+/* MAIN */
+#main {
+    display: none;
+    padding: 40px 20px 100px;
+    max-width: 800px;
+    margin: auto;
+}
+
+/* TYPEWRITER */
+#typewriter {
+    font-size: 1.2em;
+    min-height: 120px;
+    margin-bottom: 30px;
+}
+
+/* LOGS */
+.log {
+    background: rgba(10,20,40,0.85);
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.log:hover {
+    background: rgba(20,40,80,0.9);
+}
+
+.hidden {
+    display: none;
+    margin-top: 10px;
+    color: #cfe6ff;
+}
+
+/* FINAL */
+#finalMessage {
+    margin-top: 40px;
+    display: none;
+    text-align: center;
+    color: #fff;
+}
+
+/* PARTICLES */
+.particle {
+    position: fixed;
+    width: 2px;
+    height: 2px;
+    background: #4aa3ff;
+    opacity: 0.7;
+    animation: float linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+    <div class="login-box">
+        <h2>WAYNE ENTERPRISES</h2>
+        <p>Secure Access Required</p>
+        <input id="password" type="password" placeholder="Enter Password">
+        <br>
+        <button onclick="checkLogin()">Access File</button>
+        <p style="font-size:0.8em;">Hint: what are we? (brotherhood)</p>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+<div id="typewriter"></div>
+
+<div class="log" onclick="toggleLog(0)">
+📂 Mission Log 01: Day One
+<div class="hidden">From the very beginning… it was real. No pretending. Just loyalty.</div>
+</div>
+
+<div class="log" onclick="toggleLog(1)">
+📂 Mission Log 02: Chaos & Laughs
+<div class="hidden">We’ve been through the dumbest and funniest moments… and somehow survived all of them.</div>
+</div>
+
+<div class="log" onclick="toggleLog(2)">
+📂 Mission Log 03: Growth
+<div class="hidden">Watched you grow into someone solid. Someone people respect. That’s different.</div>
+</div>
+
+<div class="log" onclick="toggleLog(3)">
+📂 Mission Log 04: Brotherhood
+<div class="hidden">Not just friends. Not just history. This is family.</div>
+</div>
+
+<button onclick="unlockFinal()">🔓 Unlock Final Message</button>
+
+<div id="finalMessage">
+<h2>🦇 Final Transmission</h2>
+<p>
+You’ve been my day one.<br>
+Through everything.<br><br>
+
+I don’t say it enough… but I appreciate you heavy.<br><br>
+
+No matter where life takes us —<br>
+you’ll always be my brother.<br><br>
+
+Happy Birthday, Nightwing 🖤
+</p>
+
+<button onclick="birthday()">🎂 Activate Birthday Protocol</button>
+</div>
+
+<div id="birthdayMessage" style="display:none; margin-top:20px; text-align:center;">
+🎉 Gotham celebrates you today.<br>
+Stay dangerous. Stay legendary.
+</div>
+
+</div>
+
+<script>
+// LOGIN
+function checkLogin() {
+    let pass = document.getElementById("password").value.toLowerCase();
+    if (pass === "brotherhood") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("main").style.display = "block";
+        startTyping();
+    } else {
+        alert("Access Denied.");
+    }
+}
+
+// TYPEWRITER
+let text = "Initializing Nightwing File...\n\nFrom Batman:\n\nYou’ve been there since day one.\nNot sometimes. Not halfway.\nDay one.\n\nMost people come and go.\nBut you stayed.\n\nThat’s why you’re not just anyone...\nYou’re Nightwing.";
+let i = 0;
+
+function startTyping() {
+    function type() {
+        if (i < text.length) {
+            document.getElementById("typewriter").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type, 30);
+        }
+    }
+    type();
+}
+
+// LOGS
+function toggleLog(index) {
+    let logs = document.getElementsByClassName("hidden");
+    logs[index].style.display = logs[index].style.display === "block" ? "none" : "block";
+}
+
+// FINAL
+function unlockFinal() {
+    document.getElementById("finalMessage").style.display = "block";
+}
+
+// BDAY
+function birthday() {
+    document.getElementById("birthdayMessage").style.display = "block";
+}
+
+// PARTICLES
+for (let i = 0; i < 60; i++) {
+    let p = document.createElement("div");
+    p.className = "particle";
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.animationDuration = (5 + Math.random() * 5) + "s";
+    document.body.appendChild(p);
+}
+</script>
+
+</body>
+</html>
